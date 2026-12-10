@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512" role="img" aria-label="Bus Yatra">
+  <!-- App icon. Same composition as android/app/src/main/res/drawable/ic_launcher_foreground.xml:
+       two buses queued in a night yard, a third crossing in front of them, one route out.
+       Original artwork, drawn for this app. -->
+  <rect width="108" height="108" rx="24" fill="#16233a"/>
+  <path d="M12 16v76" stroke="#1d2f4c" stroke-width="10"/>
+  <path d="M96 16v76" stroke="#1d2f4c" stroke-width="10"/>
+  <path d="M18 96h72" stroke="#24395c" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- peacock bus -->
+  <path d="M34 30v28" stroke="#1f9bb8" stroke-width="18" stroke-linecap="round"/>
+  <path d="M29 38h10" stroke="#dff1f6" stroke-width="7"/>
+  <path d="M29 50h10" stroke="#dff1f6" stroke-width="7"/>
+
+  <!-- maroon bus -->
+  <path d="M58 38v26" stroke="#c2413b" stroke-width="18" stroke-linecap="round"/>
+  <path d="M53 46h10" stroke="#fbe3e1" stroke-width="7"/>
+  <path d="M53 57h10" stroke="#fbe3e1" stroke-width="7"/>
+
+  <!-- mustard bus crossing the exit -->
+  <path d="M44 80h30" stroke="#e0a127" stroke-width="16" stroke-linecap="round"/>
+  <path d="M50 75v10" stroke="#fbefd2" stroke-width="6"/>
+  <path d="M62 75v10" stroke="#fbefd2" stroke-width="6"/>
+
+  <!-- the way out -->
+  <path d="M72 22h12" stroke="#f4f7ff" stroke-width="7" stroke-linecap="round"/>
+  <path d="M80 15l11 7-11 7z" fill="#f4f7ff"/>
+</svg>

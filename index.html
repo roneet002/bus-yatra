@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16233a">
+<meta name="description" content="Bus Yatra - a traffic jam puzzle. Clear the yard, board every passenger, keep your tickets.">
+<title>Bus Yatra - Traffic Jam Puzzle</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+
+<!-- ============================ HOME ============================ -->
+<main id="screen-home" class="screen">
+  <header class="home-head">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 96 96" width="88" height="88">
+        <rect x="6" y="18" width="62" height="34" rx="10" fill="#1f9bb8"/>
+        <rect x="14" y="25" width="12" height="11" rx="3" fill="#dff1f6"/>
+        <rect x="30" y="25" width="12" height="11" rx="3" fill="#dff1f6"/>
+        <rect x="46" y="25" width="14" height="11" rx="3" fill="#dff1f6"/>
+        <circle cx="22" cy="55" r="7" fill="#22293a"/><circle cx="22" cy="55" r="2.6" fill="#8792a4"/>
+        <circle cx="54" cy="55" r="7" fill="#22293a"/><circle cx="54" cy="55" r="2.6" fill="#8792a4"/>
+        <path d="M74 34h14M81 27l7 7-7 7" stroke="#e0a127" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="10" y="66" width="76" height="12" rx="6" fill="#2b3a55"/>
+      </svg>
+    </div>
+    <h1 class="brand">Bus Yatra</h1>
+    <p class="brand-sub">Traffic Jam Puzzle</p>
+  </header>
+
+  <div class="home-progress">
+    <div class="prog-cell"><span class="prog-num" id="home-level">1</span><span class="prog-lbl">Level</span></div>
+    <div class="prog-cell"><span class="prog-num" id="home-cleared">0</span><span class="prog-lbl">Cleared</span></div>
+    <div class="prog-cell"><span class="prog-num" id="home-score">0</span><span class="prog-lbl">Score</span></div>
+  </div>
+
+  <button id="btn-play" class="big-cta">
+    <span class="cta-main" id="cta-label">Start level 1</span>
+    <span class="cta-sub" id="cta-band">Band: Sadak</span>
+  </button>
+
+  <div class="home-row">
+    <button id="btn-levels" class="tile-btn"><span class="tile-ic" aria-hidden="true">#</span>Levels</button>
+    <button id="btn-board" class="tile-btn"><span class="tile-ic" aria-hidden="true">&#9733;</span>Leaderboard</button>
+    <button id="btn-name" class="tile-btn"><span class="tile-ic" aria-hidden="true">&#9998;</span>My name</button>
+  </div>
+
+  <p class="howto">
+    Tap a bus and it drives straight out along its arrow - but only if nothing is in front
+    of it. Passengers at the top board the colour they are waiting for. Send a bus out when
+    its riders are not at the front and the trip is wasted: three wasted trips and the level
+    restarts. Grey depot shuttles carry nobody and cost nothing.
+  </p>
+</main>
+
+<!-- ============================ PLAY ============================ -->
+<main id="screen-play" class="screen hidden">
+  <header class="hud">
+    <button id="btn-back" class="hud-btn" aria-label="Back to home">&#8592;</button>
+    <div class="hud-mid">
+      <div class="hud-level">Level <b id="hud-num">1</b> <span class="hud-band" id="hud-band">Sadak</span></div>
+      <div class="hud-score"><b id="hud-score">0</b> pts</div>
+    </div>
+    <div class="tickets" id="tickets" aria-label="Tickets left"></div>
+  </header>
+
+  <section class="queue-wrap">
+    <div class="queue-head">
+      <span class="queue-title">Waiting for a bus</span>
+      <span class="queue-count" id="queue-count">0 / 0</span>
+    </div>
+    <div class="queue" id="queue"></div>
+  </section>
+
+  <section class="yard-wrap">
+    <div class="yard" id="yard"></div>
+    <div class="toast" id="toast"></div>
+  </section>
+
+  <footer class="dock">
+    <button id="btn-hint" class="dock-btn"><span class="dock-ic" aria-hidden="true">?</span>Soch</button>
+    <button id="btn-restart" class="dock-btn"><span class="dock-ic" aria-hidden="true">&#8635;</span>Restart</button>
+    <button id="btn-next-level" class="dock-btn"><span class="dock-ic" aria-hidden="true">&#9776;</span>Levels</button>
+  </footer>
+</main>
+
+<!-- ======================== OVERLAYS ======================== -->
+<div class="sheet hidden" id="sheet-win">
+  <div class="sheet-card win-card">
+    <div class="burst" aria-hidden="true"></div>
+    <h2 class="sheet-title">Sab sawar chadh gaye!</h2>
+    <div class="win-stats">
+      <div><b id="win-score">0</b><span>points</span></div>
+      <div><b id="win-streak">0</b><span>best streak</span></div>
+      <div><b id="win-tickets">3</b><span>tickets left</span></div>
+    </div>
+    <button id="btn-continue" class="big-cta"><span class="cta-main">Next level</span><span class="cta-sub" id="win-next-label">Level 2</span></button>
+    <button id="btn-win-replay" class="ghost-btn">Replay this level</button>
+    <button id="btn-win-home" class="ghost-btn">Home</button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="sheet-fail">
+  <div class="sheet-card fail-card">
+    <h2 class="sheet-title">Tickets khatam</h2>
+    <p class="sheet-note">Teen busi bina sawaar ke nikal gayi. Yard wapas set hai - is baar queue ka colour dekh kar chalo.</p>
+    <div class="fail-stats"><b id="fail-boarded">0</b> of <span id="fail-total">0</span> passengers boarded</div>
+    <button id="btn-retry" class="big-cta"><span class="cta-main">Try again</span><span class="cta-sub" id="fail-level-label">Level 1</span></button>
+    <button id="btn-fail-home" class="ghost-btn">Home</button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="sheet-board">
+  <div class="sheet-card board-card">
+    <h2 class="sheet-title">Leaderboard</h2>
+    <div class="seg" role="tablist">
+      <button id="tab-week" class="seg-btn active" role="tab">This week</button>
+      <button id="tab-all" class="seg-btn" role="tab">All time</button>
+    </div>
+    <p class="board-note" id="board-note">Sample rivals shown so the board is not empty.</p>
+    <ol class="board-list" id="board-list"></ol>
+    <button id="btn-board-close" class="big-cta compact"><span class="cta-main">Close</span></button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="sheet-name">
+  <div class="sheet-card name-card">
+    <h2 class="sheet-title">Your name</h2>
+    <p class="sheet-note">Optional. Leave it blank and the board shows you as "Yaatri". Your name stays on this device - nothing is uploaded.</p>
+    <input id="name-input" class="name-input" type="text" maxlength="14" placeholder="e.g. Roneet" autocomplete="off" spellcheck="false">
+    <div class="name-preview" id="name-preview"></div>
+    <button id="btn-name-save" class="big-cta compact"><span class="cta-main">Save</span></button>
+    <button id="btn-name-cancel" class="ghost-btn">Cancel</button>
+  </div>
+</div>
+
+<div class="sheet hidden" id="sheet-levels">
+  <div class="sheet-card levels-card">
+    <h2 class="sheet-title">Choose a level</h2>
+    <div class="band-tabs" id="band-tabs"></div>
+    <div class="level-grid" id="level-grid"></div>
+    <button id="btn-levels-close" class="big-cta compact"><span class="cta-main">Close</span></button>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
